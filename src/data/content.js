@@ -127,9 +127,9 @@ export const skills = [
 
 // Required component 5a: Discovery Project Feature
 export const discovery = {
-  title: "[Discovery Project Title]",
+  title: "Alarm Clock Project",
   subtitle: "[Description]",
-  inProgress: true, // set to false when it is finished (hides the badge)
+  inProgress: true,
   problem: [
     "[The Problem]",
   ],
@@ -141,13 +141,13 @@ export const discovery = {
   ],
   
   images: [
-    { src: "images/discovery-1.jpg", alt: "[Describe image 1]", caption: "[Caption 1]" },
-    { src: "images/discovery-2.jpg", alt: "[Describe image 2]", caption: "[Caption 2]" },
-    { src: "images/discovery-3.jpg", alt: "[Describe image 3]", caption: "[Caption 3]" },
+    { src: "images/alarm_display.jpeg", alt: "Image shows the display of the alarm", caption: "Display" },
+    { src: "images/breadboard_sideview.jpeg", alt: "Image shows the side view of the breadboard for the alarm", caption: "Breadboard (Side View)" },
+    { src: "images/breadboard_topview.jpeg", alt: "Image shows the top view of the breadboard for the alarm", caption: "Breadboard (Top View)" },
   ],
-  // Optional: paste a YouTube *embed* link, e.g. "https://www.youtube.com/embed/VIDEO_ID"
+
   video: null,
-  links: [], // e.g. [{ label: "Source code", url: "https://github.com/..." }]
+  links: [],
 }
 
 // Required component 5b: More projects
