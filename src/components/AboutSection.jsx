@@ -1,5 +1,6 @@
 import { Cpu, Lightbulb, Users } from "lucide-react";
 import { about } from "@/data/content";
+import { SectionHeading } from "./SectionHeading";
 
 const icons = { cpu: Cpu, users: Users, lightbulb: Lightbulb };
 
@@ -11,9 +12,7 @@ export const AboutSection = () => {
   return (
     <section id="about" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-          {about.heading}
-        </h2>
+        <SectionHeading>{about.heading}</SectionHeading>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-left">

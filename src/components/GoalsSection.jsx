@@ -1,12 +1,13 @@
 import { goals } from "@/data/content";
+import { SectionHeading } from "./SectionHeading";
 
 export const GoalsSection = () => {
   return (
     <section id="goals" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-4xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
+        <SectionHeading className="mb-4">
           {goals.heading}
-        </h2>
+        </SectionHeading>
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
           {goals.intro}
         </p>

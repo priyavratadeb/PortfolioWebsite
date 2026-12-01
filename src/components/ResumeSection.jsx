@@ -1,16 +1,17 @@
 import { Download, ExternalLink } from "lucide-react";
 import { resume, profile } from "@/data/content";
 import { asset } from "@/lib/utils";
+import { SectionHeading } from "./SectionHeading";
 
 export const ResumeSection = () => {
   const pdf = asset(profile.resumeFile);
 
   return (
-    <section id="resume" className="py-24 px-4 relative bg-secondary/30">
+    <section id="resume" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
+        <SectionHeading className="mb-4">
           {resume.heading}
-        </h2>
+        </SectionHeading>
         <p className="text-center text-muted-foreground mb-8 max-w-2xl mx-auto">
           {resume.summary}
         </p>

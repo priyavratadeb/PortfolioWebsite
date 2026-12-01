@@ -1,14 +1,13 @@
 import { skills } from "@/data/content";
+import { SectionHeading } from "./SectionHeading";
 
 export const SkillsSection = () => {
   const categories = [...new Set(skills.map((s) => s.category))];
 
   return (
-    <section id="skills" className="py-24 px-4 relative bg-secondary/30">
+    <section id="skills" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-          Skills
-        </h2>
+        <SectionHeading>Skills</SectionHeading>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {categories.map((cat) => (

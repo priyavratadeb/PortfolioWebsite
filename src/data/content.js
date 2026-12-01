@@ -128,18 +128,25 @@ export const skills = [
 // Required component 5a: Discovery Project Feature
 export const discovery = {
   title: "Alarm Clock Project",
-  subtitle: "[Description]",
-  inProgress: true,
+  subtitle: "An ESP32 alarm clock that only turns off when it detects you standing in front of it.",
+  inProgress: false,
   problem: [
-    "[The Problem]",
+    "Most alarm clocks can be snoozed without leaving the bed, so it is easy to hit snooze and fall back asleep.",
+    "For my ECE 1100 project, I wanted an alarm that keeps ringing until it detects a person actually standing in front of it, and that cannot be turned off by something simple like a book or a pillow.",
   ],
   process: [
-    "[The Process]",
+    "I built the alarm on an ESP32 using the Arduino IDE and C++. An HC-SR04 ultrasonic sensor measures distance, a PIR sensor detects body movement, a buzzer and LED signal the alarm, and an LCD screen shows the time and status.",
+    "I built and tested one piece at a time: LED, buzzer, ultrasonic distance, PIR, and then the clock. The clock gets the current time from an internet time server over WiFi.",
+    "The biggest design problem was detecting a person who stands still. My sensor log showed that the PIR stayed off while I was standing in front of it, because a PIR detects movement, not presence. I redesigned the logic so the ultrasonic sensor must see something in range continuously, while the PIR only needs to have detected motion within the last few seconds. A short grace period also ignores brief sensor dropouts. An object left in range never triggers the PIR, so it cannot turn the alarm off.",
+    "I organized the program as a state machine with three states: idle, ringing, and verifying. In the verifying state, a hold timer built on millis() requires continuous presence, and it resets if I step away. I avoided delay() so the sensors keep being checked. A flag stops the alarm from ringing again during the same minute after it is dismissed.",
+    "For the display, the default LCD pins conflicted with my buzzer pin, so I moved the LCD to different pins in code. The screen only redraws when the time or the alarm state changes, which prevents flicker, and it shows an 'Alarm dismissed' message after a successful hold.",
   ],
   outcome: [
-    "[The Outcome]",
+    "The alarm rings at the set time and stops only after I stand in front of it for the full hold time. Stepping away resets the timer, and an object placed in range did not turn it off in my tests.",
+    "Some limits remain. The alarm time is set in the code instead of with buttons, it needs a WiFi connection to know the time, and the PIR needs a little movement, so standing perfectly still can drop out of detection.",
+    "Next I would like to add buttons for setting the alarm time, a speaker for custom sounds, and camera-based face detection, which would need a pin rework. Along the way I learned about timing with millis(), state machines, and debugging with Serial output.",
   ],
-  
+
   images: [
     { src: "images/alarm_display.jpeg", alt: "Image shows the display of the alarm", caption: "Display" },
     { src: "images/breadboard_sideview.jpeg", alt: "Image shows the side view of the breadboard for the alarm", caption: "Breadboard (Side View)" },
@@ -157,7 +164,7 @@ export const projects = [
     title: "Weather Dashboard",
     description: "Built a responsive weather dashboard using HTML, CSS, and JavaScript that fetches real-time weather data from Open-Meteo Geocoding and Forecast APIs to deliver 5-day weather forecasts for user-specified locations.",
     image: "images/project-1.png",
-    imageAlt: "[Describe the image]",
+    imageAlt: "Image of the landing page of the Weather Dashboard",
     tags: ["Git/GitHub", "JavaScript", "VS Code"],
     demoUrl: "https://priyavratadeb.github.io/Weather-Dashboard/",
     githubUrl: "https://github.com/priyavratadeb/Weather-Dashboard",
@@ -167,7 +174,7 @@ export const projects = [
     title: "ScholarLink",
     description: "Built a responsive web application for students to discover and connect with research opportunities, using React and Node.js for a Technology Student Association state competition. Placed top 10 in the state.",
     image: "images/project-2.png",
-    imageAlt: "[Describe the image]",
+    imageAlt: "Image of the landing page of the ScholarLink application",
     tags: ["Git/GitHub", "JavaScript", "Teamwork"],
     demoUrl: "https://thescholarlink.netlify.app/",
     githubUrl: "https://github.com/girmmy/scholarlink",
@@ -177,7 +184,7 @@ export const projects = [
     title: "Herbivore Haven",
     description: "Created a website for a vegan restaurant for the Technology Student Association State Leadership Conference, where it ended up placing 3rd in the state. I developed the reservation page using the Tally API.",
     image: "images/project-3.png",
-    imageAlt: "[Describe the image]",
+    imageAlt: "Image of the landing page of the Herbivore Haven website",
     tags: ["Git/GitHub", "JavaScript", "Teamwork"],
     demoUrl: "https://herbivorehaven.netlify.app/",
     githubUrl: "https://github.com/girmmy/herbivore-haven",
