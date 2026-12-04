@@ -1,6 +1,11 @@
+import { useEffect, useState } from "react";
 import {
+  ArrowLeft,
+  ArrowRight,
   ExternalLink,
   GitBranch,
+  Pause,
+  Play,
 } from "lucide-react";
 import { discovery, projects } from "@/data/content";
 import { SmartImage } from "./SmartImage";
@@ -20,6 +25,44 @@ const Paragraphs = ({ items, compact = false }) =>
   ));
 
 export const ProjectsSection = () => {
+  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotionPreference = () => setPrefersReducedMotion(motionPreference.matches);
+
+    updateMotionPreference();
+    motionPreference.addEventListener("change", updateMotionPreference);
+    return () => motionPreference.removeEventListener("change", updateMotionPreference);
+  }, []);
+
+  useEffect(() => {
+    if (
+      projects.length < 2 ||
+      isPaused ||
+      isHovered ||
+      isFocused ||
+      prefersReducedMotion
+    ) {
+      return undefined;
+    }
+
+    const rotationTimer = window.setInterval(() => {
+      setActiveProjectIndex((index) => (index + 1) % projects.length);
+    }, 6000);
+
+    return () => window.clearInterval(rotationTimer);
+  }, [isPaused, isHovered, isFocused, prefersReducedMotion]);
+
+  const showProject = (index) => {
+    setActiveProjectIndex((index + projects.length) % projects.length);
+  };
+  const activeProject = projects[activeProjectIndex];
+
   return (
     <section id="projects" className="py-24 px-4 relative">
       <div className="container mx-auto max-w-5xl">
@@ -136,71 +179,147 @@ export const ProjectsSection = () => {
           )}
         </article>
 
-        {/* ---------- More projects (scalable grid) ---------- */}
+        {/* ---------- Additional projects carousel ---------- */}
         {projects.length > 0 && (
-          <>
-            <h3 className="text-2xl font-semibold mt-16 mb-8 text-center">
-              More Projects
+          <section
+            aria-label="Additional projects"
+            className="mt-16"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+            onFocusCapture={() => setIsFocused(true)}
+            onBlurCapture={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setIsFocused(false);
+              }
+            }}
+          >
+            <h3 className="text-2xl font-semibold mb-8 text-center">
+              Additional Projects
             </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
-              {projects.map((project) => (
-                <div
-                  key={project.id}
-                  className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
-                >
-                  <div className="h-48 overflow-hidden">
-                    <SmartImage
-                      src={project.image}
-                      alt={project.imageAlt}
-                      imgClassName="transition-transform duration-500 group-hover:scale-110"
-                    />
-                  </div>
 
-                  <div className="p-6">
-                    <ul className="flex flex-wrap gap-2 mb-4">
-                      {project.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground"
-                        >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
+            <article
+              aria-label={`${activeProject.title}, project ${activeProjectIndex + 1} of ${projects.length}`}
+              aria-roledescription="slide"
+              className="grid overflow-hidden rounded-2xl border border-border/80 bg-card shadow-xs md:grid-cols-2"
+            >
+              <div className="min-h-64 overflow-hidden bg-secondary md:min-h-full">
+                <SmartImage
+                  src={activeProject.image}
+                  alt={activeProject.imageAlt}
+                  className="h-full w-full"
+                  imgClassName="h-full w-full object-cover"
+                />
+              </div>
 
-                    <h4 className="text-xl font-semibold mb-1">{project.title}</h4>
-                    <p className="text-muted-foreground text-sm mb-4">
-                      {project.description}
-                    </p>
-                    <div className="flex space-x-3">
-                      {project.demoUrl && (
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${project.title} demo`}
-                          className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                        >
-                          <ExternalLink size={20} />
-                        </a>
-                      )}
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`${project.title} source code`}
-                          className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                        >
-                          <GitBranch size={20} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
+              <div className="flex flex-col p-6 md:p-8">
+                <ul className="mb-5 flex flex-wrap gap-2" aria-label="Project technologies">
+                  {activeProject.tags.map((tag) => (
+                    <li
+                      key={tag}
+                      className="rounded-full border border-border bg-secondary/70 px-3 py-1 text-xs font-medium text-secondary-foreground"
+                    >
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+
+                <h4 className="text-2xl font-semibold md:text-3xl">{activeProject.title}</h4>
+                <p className="mt-4 leading-7 text-muted-foreground">
+                  {activeProject.description}
+                </p>
+
+                {activeProject.details?.length > 0 && (
+                  <dl className="mt-6 space-y-4 border-t border-border pt-5">
+                    {activeProject.details.map((detail) => (
+                      <div key={detail.label}>
+                        <dt className="font-semibold">{detail.label}</dt>
+                        <dd className="mt-1 text-sm leading-6 text-muted-foreground">
+                          {detail.text}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {activeProject.demoUrl && (
+                    <a
+                      href={activeProject.demoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="outline-button flex items-center gap-2"
+                    >
+                      <ExternalLink size={16} aria-hidden="true" />
+                      Live demo
+                    </a>
+                  )}
+                  {activeProject.githubUrl && (
+                    <a
+                      href={activeProject.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="outline-button flex items-center gap-2"
+                    >
+                      <GitBranch size={16} aria-hidden="true" />
+                      Source code
+                    </a>
+                  )}
                 </div>
+              </div>
+            </article>
+
+            <div className="mt-6 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => showProject(activeProjectIndex - 1)}
+                aria-label="Show previous project"
+                className="rounded-full border border-border p-2 text-foreground transition-colors hover:bg-secondary"
+              >
+                <ArrowLeft size={18} aria-hidden="true" />
+              </button>
+
+              {projects.map((project, index) => (
+                <button
+                  key={project.id}
+                  type="button"
+                  onClick={() => showProject(index)}
+                  aria-label={`Show ${project.title}`}
+                  aria-current={index === activeProjectIndex ? "true" : undefined}
+                  className={`h-2.5 rounded-full transition-all ${
+                    index === activeProjectIndex
+                      ? "w-7 bg-primary"
+                      : "w-2.5 bg-muted-foreground/40 hover:bg-muted-foreground"
+                  }`}
+                />
               ))}
+
+              <button
+                type="button"
+                onClick={() => showProject(activeProjectIndex + 1)}
+                aria-label="Show next project"
+                className="rounded-full border border-border p-2 text-foreground transition-colors hover:bg-secondary"
+              >
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsPaused((paused) => !paused)}
+                aria-label={isPaused ? "Resume automatic rotation" : "Pause automatic rotation"}
+                className="rounded-full border border-border p-2 text-foreground transition-colors hover:bg-secondary"
+              >
+                {isPaused ? (
+                  <Play size={18} aria-hidden="true" />
+                ) : (
+                  <Pause size={18} aria-hidden="true" />
+                )}
+              </button>
             </div>
-          </>
+
+            <p className="sr-only" aria-live="polite">
+              Showing {activeProject.title}, project {activeProjectIndex + 1} of {projects.length}.
+            </p>
+          </section>
         )}
       </div>
     </section>

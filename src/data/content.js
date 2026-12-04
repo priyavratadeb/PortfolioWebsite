@@ -166,6 +166,10 @@ export const projects = [
     image: "images/project-1.png",
     imageAlt: "Image of the landing page of the Weather Dashboard",
     tags: ["Git/GitHub", "JavaScript", "VS Code"],
+    details: [
+      { label: "Data sources", text: "Open-Meteo Geocoding and Forecast APIs." },
+      { label: "Forecast", text: "Five-day forecasts for user-specified locations." },
+    ],
     demoUrl: "https://priyavratadeb.github.io/Weather-Dashboard/",
     githubUrl: "https://github.com/priyavratadeb/Weather-Dashboard",
   },
@@ -176,6 +180,10 @@ export const projects = [
     image: "images/project-2.png",
     imageAlt: "Image of the landing page of the ScholarLink application",
     tags: ["Git/GitHub", "JavaScript", "Teamwork"],
+    details: [
+      { label: "Built with", text: "React and Node.js." },
+      { label: "Recognition", text: "Placed in the top 10 at the state TSA competition." },
+    ],
     demoUrl: "https://thescholarlink.netlify.app/",
     githubUrl: "https://github.com/girmmy/scholarlink",
   },
@@ -186,6 +194,10 @@ export const projects = [
     image: "images/project-3.png",
     imageAlt: "Image of the landing page of the Herbivore Haven website",
     tags: ["Git/GitHub", "JavaScript", "Teamwork"],
+    details: [
+      { label: "Contribution", text: "Developed the reservation page using the Tally API." },
+      { label: "Recognition", text: "Placed 3rd at the TSA State Leadership Conference." },
+    ],
     demoUrl: "https://herbivorehaven.netlify.app/",
     githubUrl: "https://github.com/girmmy/herbivore-haven",
   },
